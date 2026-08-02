@@ -1,0 +1,30 @@
+# Credenciales y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*service-account*.json
+.npmrc
+
+# Dependencias y salidas de compilación
+node_modules/
+dist/
+build/
+.astro/
+.next/
+
+# Registros y archivos temporales
+*.log
+*.tmp
+.cache/
+.DS_Store
+Thumbs.db
+
+# Configuración de editores
+.idea/
+.vscode/
+!.vscode/extensions.json
