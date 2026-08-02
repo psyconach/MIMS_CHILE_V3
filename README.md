@@ -2,9 +2,7 @@
 
 Prototipo estático y responsive de la futura web comercial de MIMS Chile.
 
-## Abrir
 
-Abra `index.html` directamente en el navegador. No requiere instalación ni dependencias.
 
 ## Alcance actual
 
