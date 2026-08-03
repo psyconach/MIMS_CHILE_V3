@@ -27,11 +27,12 @@
   </script>
 </head>
 <body>
+  <span id="top" aria-hidden="true"></span>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <header class="site-header" id="inicio">
     <div class="container nav-shell">
-      <a class="brand" href="#inicio" aria-label="MIMS Chile, ir al inicio">
+      <a class="brand" href="#top" aria-label="MIMS Chile, ir al inicio">
         <img src="assets/img/mims-chile-logo.png" alt="MIMS Chile" width="138" height="64">
       </a>
       <button class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
@@ -87,7 +88,7 @@
         <div><b>CL</b><span>Atención en todo Chile</span></div>
       </div>
     </section>
-
+ <!-- aca cambiamos el orden solamente del servicio por la imagen  -->
     <section class="section services" id="servicios" aria-labelledby="services-title">
       <div class="container">
         <div class="section-heading reveal">
@@ -126,7 +127,7 @@
           </article>
           <article class="service-tile reveal">
              <div><span>06</span><h3>Cambio de telas filtrantes</h3><p>Mantención y recambio de telas para filtros prensa.</p><a href="#contacto">Consultar <span>↗</span></a></div>
-            <img src="assets/img/filtro-prensa-diemme.jpeg" alt="Conjunto de telas y placas de un filtro prensa Diemme" loading="lazy">
+            <img src="assets/img/cambio-tela-filtro-prensa.jpg" alt="Conjunto de telas y placas de un filtro prensa Diemme" loading="lazy">
            
           </article>
         </div>
@@ -142,6 +143,7 @@
           <p>Intervenimos placas y componentes de gran formato asociados a filtros VPA y filtros prensa, combinando experiencia en terreno, reparación especializada y verificación técnica.</p>
           <a class="button" href="#contacto">Evaluar un megafiltro <span aria-hidden="true">↗</span></a>
         </div>
+        <!-- Si futuro agregamos mas fotos cambiar main por side arreglar ccs tambien en grid-template-columns: 1fr 1fr; -->
         <div class="mega-gallery reveal">
           <figure class="mega-gallery__main"><img src="assets/img/mega-filtro-prensa-reparado-1.jpeg" alt="Mega placa de filtro prensa reparada y manipulada en una planta minera" loading="lazy"><figcaption>Reparación de gran formato</figcaption></figure>
           <figure class="mega-gallery__main"><img src="assets/img/mega-filtro-prensa-reparado-2.jpeg" alt="Megafiltros de placas verticales preparados para operación minera" loading="lazy"><figcaption>Componentes VPA</figcaption></figure>
@@ -318,8 +320,8 @@
     <button class="popover-close" type="button" aria-label="Cerrar">×</button>
     <strong>¿Con quién desea hablar?</strong>
     <p>Envíe fotografías y datos del componente.</p>
-    <a href="https://wa.me/56940914079?text=Hola%20MIMS%20Chile%2C%20necesito%20evaluar%20un%20componente." target="_blank" rel="noopener">Contacto técnico 01 <span>↗</span></a>
-    <a href="https://wa.me/56966470575?text=Hola%20MIMS%20Chile%2C%20necesito%20evaluar%20un%20componente." target="_blank" rel="noopener">Contacto técnico 02 <span>↗</span></a>
+    <a href="https://wa.me/56940914079?text=Hola%20MIMS%20Chile%2C%20necesito%20asesoría%20tecnica%20." target="_blank" rel="noopener">Contacto técnico 01 <span>↗</span></a>
+    <a href="https://wa.me/56966470575?text=Hola%20MIMS%20Chile%2C%20necesito%20asesoría%20tecnica%20." target="_blank" rel="noopener">Contacto técnico 02 <span>↗</span></a>
   </div>
 
   <script src="script.js"></script>
