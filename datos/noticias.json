@@ -3,9 +3,9 @@
     {
       "titulo": "Noticia de prueba",
       "fecha": "2026-08-01",
-      "imagen": "",
-      "resumen": "Este es un resumen de prueba para verificar el funcionamiento del CMS.",
-      "cuerpo": "Contenido completo de prueba. Reemplazar por la primera noticia real."
+     "imagen": "/assets/img/noticias/fuga_pulpa_filtro_prensa.jpg",
+      "resumen": "PRUEBA \nJASHDAJSDJHASJH\nTASHDASHDAJS",
+      "enlace_linkedin": "https://www.linkedin.com/in/m-i-m-s-chile-spa-8a78b8383/?skipRedirect=true"
     }
   ]
 }
