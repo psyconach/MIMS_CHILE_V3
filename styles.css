@@ -343,6 +343,23 @@ button { color: inherit; }
   background: white;
   transition: transform .25s, box-shadow .25s;
 }
+.noticia-card__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--blue);
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.noticia-card__link:hover {
+  color: var(--ink);
+}
 
 .noticia-card:hover {
   transform: translateY(-5px);

@@ -31,4 +31,4 @@ collections:
               - { label: "Fecha", name: "fecha", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
               - { label: "Imagen", name: "imagen", widget: "image", required: false, hint: "Formato recomendado 1200x630px" }
               - { label: "Resumen", name: "resumen", widget: "text", hint: "Bajada corta para la tarjeta del listado" }
-              - { label: "Cuerpo", name: "cuerpo", widget: "text", hint: "Contenido completo de la noticia" }
+              - { label: "Enlace a LinkedIn", name: "enlace_linkedin", widget: "string", hint: "URL completa de la publicación en LinkedIn (https://www.linkedin.com/...)" }

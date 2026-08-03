@@ -28,41 +28,53 @@ async function cargarNoticias() {
     // Construye las tarjetas de forma segura (sin innerHTML directo con datos externos)
     const fragmento = document.createDocumentFragment();
 
-    articulos.forEach((articulo) => {
-      const card = document.createElement("article");
-      card.className = "noticia-card";
+articulos.forEach((articulo) => {
+  const card = document.createElement("article");
+  card.className = "noticia-card";
 
-      if (articulo.imagen) {
-        const img = document.createElement("img");
-        img.src = articulo.imagen;
-        img.alt = articulo.titulo || "";
-        img.loading = "lazy";
-        card.appendChild(img);
-      }
+  if (articulo.imagen) {
+    const img = document.createElement("img");
+    img.src = articulo.imagen;
+    img.alt = articulo.titulo || "";
+    img.loading = "lazy";
+    card.appendChild(img);
+  }
 
-      const contenido = document.createElement("div");
-      contenido.className = "noticia-card__contenido";
+  const contenido = document.createElement("div");
+  contenido.className = "noticia-card__contenido";
 
-      const fecha = document.createElement("time");
-      if (articulo.fecha) {
-        fecha.dateTime = articulo.fecha;
-        fecha.textContent = new Date(articulo.fecha).toLocaleDateString("es-CL", {
-          day: "2-digit",
-          month: "long",
-          year: "numeric",
-        });
-      }
-
-      const titulo = document.createElement("h3");
-      titulo.textContent = articulo.titulo || "Sin título";
-
-      const resumen = document.createElement("p");
-      resumen.textContent = articulo.resumen || "";
-
-      contenido.append(fecha, titulo, resumen);
-      card.appendChild(contenido);
-      fragmento.appendChild(card);
+  const fecha = document.createElement("time");
+  if (articulo.fecha) {
+    fecha.dateTime = articulo.fecha;
+    fecha.textContent = new Date(articulo.fecha).toLocaleDateString("es-CL", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
     });
+  }
+
+  const titulo = document.createElement("h3");
+  titulo.textContent = articulo.titulo || "Sin título";
+
+  const resumen = document.createElement("p");
+  resumen.textContent = articulo.resumen || "";
+
+  contenido.append(fecha, titulo, resumen);
+
+  // Link a LinkedIn, solo si el campo fue completado
+  if (articulo.enlace_linkedin) {
+    const link = document.createElement("a");
+    link.href = articulo.enlace_linkedin;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "noticia-card__link";
+    link.innerHTML = "Ver publicación completa <span aria-hidden=\"true\">↗</span>";
+    contenido.appendChild(link);
+  }
+
+  card.appendChild(contenido);
+  fragmento.appendChild(card);
+});
 
     contenedor.innerHTML = ""; // Limpia el placeholder/loading previo
     contenedor.appendChild(fragmento);
