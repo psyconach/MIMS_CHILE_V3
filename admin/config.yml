@@ -1,0 +1,34 @@
+# Backend: usa Netlify Identity + Git Gateway para autenticar
+# y hacer commits directo al repo conectado en Netlify.
+backend:
+  name: git-gateway
+  branch: main # Cambia a "master" si tu rama principal se llama así
+
+# Carpeta donde Decap sube las imágenes que se suban desde el CMS
+media_folder: "assets/img/noticias"
+public_folder: "/assets/img/noticias"
+
+# Mensajes de commit en español (opcional, prolijidad)
+publish_mode: simple
+locale: "es"
+
+collections:
+  - name: "noticias"
+    label: "Noticias"
+    # Colección tipo FILES: apunta a un único archivo físico, no a una carpeta.
+    files:
+      - name: "listado_noticias"
+        label: "Listado de Noticias"
+        file: "datos/noticias.json"
+        # El archivo completo es un único campo tipo "list" con objetos adentro.
+        fields:
+          - label: "Artículos"
+            name: "articulos"
+            widget: "list"
+            summary: "{{fields.titulo}} — {{fields.fecha}}"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Fecha", name: "fecha", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+              - { label: "Imagen", name: "imagen", widget: "image", required: false, hint: "Formato recomendado 1200x630px" }
+              - { label: "Resumen", name: "resumen", widget: "text", hint: "Bajada corta para la tarjeta del listado" }
+              - { label: "Cuerpo", name: "cuerpo", widget: "text", hint: "Contenido completo de la noticia" }

@@ -1,0 +1,11 @@
+{
+  "articulos": [
+    {
+      "titulo": "Noticia de prueba",
+      "fecha": "2026-08-01",
+      "imagen": "",
+      "resumen": "Este es un resumen de prueba para verificar el funcionamiento del CMS.",
+      "cuerpo": "Contenido completo de prueba. Reemplazar por la primera noticia real."
+    }
+  ]
+}
