@@ -1,3 +1,20 @@
 {
-  "articulos": []
+  "articulos": [
+    {
+      "etiquetas": [
+        "filtro prensa",
+        "fallas filtro prensa",
+        "reparación de filtro prensa",
+        "placas filtrantes",
+        "fugas entre placas",
+        "mantenimiento de filtro prensa",
+        "reparación de placas filtrantes"
+      ],
+      "resumen": "Conozca las fallas más comunes en un filtro prensa, sus causas y las mejores soluciones para evitar fugas, roturas de placas, problemas hidráulicos y pérdidas de eficiencia.",
+      "enlace_linkedin": "linkedin.com/pulse/principales-fallas-de-un-filtro-prensa-y-c%25C3%25B3mo-solucionarlas-vxfvf",
+      "imagen": "/assets/img/noticias/placa_filtrante_filtro_prensa_diemmeght2500.jpeg",
+      "titulo": "Principales fallas de un filtro prensa y cómo solucionarlas",
+      "fecha": "2026-08-04"
+    }
+  ]
 }
