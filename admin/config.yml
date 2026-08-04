@@ -32,3 +32,5 @@ collections:
               - { label: "Imagen", name: "imagen", widget: "image", required: false, hint: "Formato recomendado 1200x630px" }
               - { label: "Resumen", name: "resumen", widget: "text", hint: "Bajada corta para la tarjeta del listado" }
               - { label: "Enlace a LinkedIn", name: "enlace_linkedin", widget: "string", hint: "URL completa de la publicación en LinkedIn (https://www.linkedin.com/...)" }
+              - {label: "Etiquetas",  name: "etiquetas", widget: "list", hint: "Palabras clave separadas, ej: Mantención, Filtros VPA, Minería", default: []}
+  

@@ -60,6 +60,21 @@ articulos.forEach((articulo) => {
   resumen.textContent = articulo.resumen || "";
 
   contenido.append(fecha, titulo, resumen);
+  
+  // Etiquetas, solo si el artículo tiene al menos una
+if (Array.isArray(articulo.etiquetas) && articulo.etiquetas.length > 0) {
+  const listaEtiquetas = document.createElement("ul");
+  listaEtiquetas.className = "noticia-card__etiquetas";
+
+  articulo.etiquetas.forEach((etiqueta) => {
+    const item = document.createElement("li");
+    item.textContent = etiqueta;
+    listaEtiquetas.appendChild(item);
+  });
+
+  contenido.appendChild(listaEtiquetas);
+}
+
 
   // Link a LinkedIn, solo si el campo fue completado
   if (articulo.enlace_linkedin) {
