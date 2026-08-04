@@ -420,3 +420,21 @@ button { color: inherit; }
   .noticia-card img { height: 200px; }
   .noticia-card__contenido { padding: 22px; }
 }
+.noticia-card__etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.noticia-card__etiquetas li {
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
