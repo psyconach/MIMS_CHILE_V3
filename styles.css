@@ -438,3 +438,32 @@ button { color: inherit; }
   letter-spacing: .04em;
   text-transform: uppercase;
 }
+
+.form-status {
+  min-height: 0;
+  margin: 15px 0 0;
+  padding: 0;
+  font-size: .8rem;
+  font-weight: 700;
+  transition: padding .2s;
+}
+
+.form-status:empty { margin: 0; }
+
+.form-status.is-loading {
+  color: var(--blue);
+}
+
+.form-status.is-success {
+  padding: 14px 16px;
+  color: #1a7a4c;
+  background: #e5f6ec;
+  border: 1px solid #b9e6cc;
+}
+
+.form-status.is-error {
+  padding: 14px 16px;
+  color: #a3271f;
+  background: #fbe9e7;
+  border: 1px solid #f3c1bb;
+}

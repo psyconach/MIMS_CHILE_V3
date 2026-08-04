@@ -110,12 +110,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!response.ok) throw new Error(`Error ${response.status}`);
 
-      status.textContent = "¡Solicitud enviada! Nos pondremos en contacto a la brevedad.";
+      status.className = "form-status is-success";
+      status.textContent = "✓ ¡Solicitud enviada con éxito! Nos pondremos en contacto a la brevedad.";
       form.reset();
+
+      // Asegura que el mensaje sea visible, incluso si el usuario está scrolleado
+      status.scrollIntoView({ behavior: "smooth", block: "center" });
 
     } catch (error) {
       console.error("Error al enviar formulario:", error);
-      status.textContent = "Hubo un problema al enviar. Por favor, intente nuevamente o contáctenos por WhatsApp.";
+      status.className = "form-status is-error";
+      status.textContent = "✕ Hubo un problema al enviar. Por favor, intente nuevamente o contáctenos por WhatsApp.";
+      status.scrollIntoView({ behavior: "smooth", block: "center" });
+
     } finally {
       submitButton.disabled = false;
     }
