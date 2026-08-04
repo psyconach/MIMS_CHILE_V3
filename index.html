@@ -289,41 +289,71 @@
       </div>
     </section>
 
-    <section class="contact" id="contacto" aria-labelledby="contact-title">
-      <div class="container contact-grid">
-        <div class="contact-copy reveal">
-          <p class="eyebrow"><span></span> Hablemos de su componente</p>
-          <h2 id="contact-title">Una fotografía puede ser el primer paso del diagnóstico.</h2>
-          <p>Envíenos los antecedentes disponibles. Nuestro equipo revisará el caso y se pondrá en contacto.</p>
-          <div class="contact-direct">
-            <a href="tel:+56940914079"><small>Contacto técnico 01</small><strong>+56 9 4091 4079</strong></a>
-            <a href="mailto:dmolivar@mims-chile.com">dmolivar@mims-chile.com</a>
-            <a href="tel:+56966470575"><small>Contacto técnico 02</small><strong>+56 9 6647 0575</strong></a>
-            <a href="mailto:lgaray@mims-chile.com">lgaray@mims-chile.com</a>
-          </div>
-        </div>
-        <form class="quote-form reveal" id="quote-form">
-          <div class="field-row">
-            <label>Nombre y apellido<input type="text" name="name" autocomplete="name" required></label>
-            <label>Empresa<input type="text" name="company" autocomplete="organization" required></label>
-          </div>
-          <div class="field-row">
-            <label>Correo corporativo<input type="email" name="email" autocomplete="email" required></label>
-            <label>Teléfono<input type="tel" name="phone" autocomplete="tel" required></label>
-          </div>
-          <div class="field-row">
-            <label>Marca o modelo<input type="text" name="model" placeholder="Ej. Diemme, Outotec..."></label>
-            <label>Tipo de componente<select name="component"><option value="">Seleccionar</option><option>Placa filtrante</option><option>Placa membrana</option><option>Filtro prensa</option><option>Otro componente</option></select></label>
-          </div>
-          <label>Cuéntenos qué necesita<textarea name="message" rows="4" placeholder="Describa el daño, ubicación y urgencia del servicio" required></textarea></label>
-          <label class="file-field"><span>Adjuntar fotografías <small>JPG, PNG o WEBP · máx. 10 MB</small></span><input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple></label>
-          <label class="consent"><input type="checkbox" required><span>Acepto ser contactado por MIMS Chile respecto de esta solicitud.</span></label>
-          <button class="button button--wide" type="submit">Preparar solicitud <span aria-hidden="true">↗</span></button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-          <p class="prototype-note">Prototipo: el envío real se conectará de forma segura durante el desarrollo funcional.</p>
-        </form>
+<section class="contact" id="contacto" aria-labelledby="contact-title">
+  <div class="container contact-grid">
+    <div class="contact-copy reveal">
+      <p class="eyebrow"><span></span> Hablemos de su componente</p>
+      <h2 id="contact-title">Una fotografía puede ser el primer paso del diagnóstico.</h2>
+      <p>Envíenos los antecedentes disponibles. Nuestro equipo revisará el caso y se pondrá en contacto.</p>
+      <div class="contact-direct">
+        <a href="tel:+56940914079"><small>Contacto técnico 01</small><strong>+56 9 4091 4079</strong></a>
+        <a href="mailto:dmolivar@mims-chile.com">dmolivar@mims-chile.com</a>
+        <a href="tel:+56966470575"><small>Contacto técnico 02</small><strong>+56 9 6647 0575</strong></a>
+        <a href="mailto:lgaray@mims-chile.com">lgaray@mims-chile.com</a>
       </div>
-    </section>
+    </div>
+
+    <form
+      class="quote-form reveal"
+      id="quote-form"
+      name="cotizacion"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      enctype="multipart/form-data"
+    >
+      <!-- Campo obligatorio para que Netlify identifique el formulario -->
+      <input type="hidden" name="form-name" value="cotizacion">
+
+      <!-- Honeypot anti-spam: invisible para personas, los bots lo completan igual -->
+      <p style="display:none;">
+        <label>No completar: <input name="bot-field"></label>
+      </p>
+
+      <div class="field-row">
+        <label>Nombre y apellido<input type="text" name="name" autocomplete="name" required></label>
+        <label>Empresa<input type="text" name="company" autocomplete="organization" required></label>
+      </div>
+      <div class="field-row">
+        <label>Correo corporativo<input type="email" name="email" autocomplete="email" required></label>
+        <label>Teléfono<input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+      <div class="field-row">
+        <label>Marca o modelo<input type="text" name="model" placeholder="Ej. Diemme, Outotec..."></label>
+        <label>Tipo de componente
+          <select name="component">
+            <option value="">Seleccionar</option>
+            <option>Placa filtrante</option>
+            <option>Placa membrana</option>
+            <option>Filtro prensa</option>
+            <option>Otro componente</option>
+          </select>
+        </label>
+      </div>
+      <label>Cuéntenos qué necesita<textarea name="message" rows="4" placeholder="Describa el daño, ubicación y urgencia del servicio" required></textarea></label>
+      <label class="file-field">
+        <span>Adjuntar fotografías <small>JPG, PNG o WEBP · máx. 10 MB</small></span>
+        <input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple>
+      </label>
+      <label class="consent">
+        <input type="checkbox" required>
+        <span>Acepto ser contactado por MIMS Chile respecto de esta solicitud.</span>
+      </label>
+      <button class="button button--wide" type="submit">Preparar solicitud <span aria-hidden="true">↗</span></button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
   </main>
 
   <footer class="footer">

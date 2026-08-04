@@ -84,26 +84,40 @@ whatsappButton.addEventListener('click', () => setPopover(whatsappPopover.hidden
 popoverClose.addEventListener('click', () => setPopover(false));
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setPopover(false); });
 
-const form = document.querySelector('#quote-form');
-const formStatus = form.querySelector('.form-status');
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const data = new FormData(form);
-  const subject = encodeURIComponent(`Solicitud de evaluación - ${data.get('company')}`);
-  const body = encodeURIComponent([
-    `Nombre: ${data.get('name')}`,
-    `Empresa: ${data.get('company')}`,
-    `Correo: ${data.get('email')}`,
-    `Teléfono: ${data.get('phone')}`,
-    `Marca o modelo: ${data.get('model') || 'No indicado'}`,
-    `Componente: ${data.get('component') || 'No indicado'}`,
-    '',
-    data.get('message'),
-    '',
-    'Nota: adjunte las fotografías manualmente a este correo.'
-  ].join('\n'));
-  formStatus.textContent = 'Abriremos su aplicación de correo para completar el envío y adjuntar las fotografías.';
-  window.location.href = `mailto:dmolivar@mims-chile.com?subject=${subject}&body=${body}`;
-});
-
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+// Envío del formulario de cotización vía Netlify Forms, sin recargar la página
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("quote-form");
+  if (!form) return;
+
+  const status = form.querySelector(".form-status");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    status.textContent = "Enviando solicitud...";
+
+    try {
+      const formData = new FormData(form);
+
+      const response = await fetch("/", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!response.ok) throw new Error(`Error ${response.status}`);
+
+      status.textContent = "¡Solicitud enviada! Nos pondremos en contacto a la brevedad.";
+      form.reset();
+
+    } catch (error) {
+      console.error("Error al enviar formulario:", error);
+      status.textContent = "Hubo un problema al enviar. Por favor, intente nuevamente o contáctenos por WhatsApp.";
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+});
