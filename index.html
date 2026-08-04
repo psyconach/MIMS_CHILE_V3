@@ -12,6 +12,9 @@
   <link rel="icon" href="assets/img/mims-chile-logo.png" type="image/png">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="styles.css">
+  <!-- Netlify Identity Widget: necesario en TODAS las páginas públicas
+     para que funcione la redirección post-login/invitación por email -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -79,6 +82,25 @@
       </div>
       <div class="hero-rail" aria-hidden="true"><span>01</span><i></i><span>MIMS CHILE</span></div>
     </section>
+
+
+     <!-- ============ NUEVA SECCIÓN: NOTICIAS ============ -->
+    <section class="section noticias" id="noticias" aria-labelledby="noticias-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow eyebrow--dark"><span></span> Novedades</p>
+            <h2 id="noticias-title">Noticias</h2>
+          </div>
+          <p>Novedades y actualizaciones de MIMS Chile.</p>
+        </div>
+
+        <div class="noticias-grid" id="noticias-lista">
+          <p>Cargando noticias...</p>
+        </div>
+      </div>
+    </section>
+    <!-- ============ FIN SECCIÓN NOTICIAS ============ -->
 
     <section class="trust-strip" aria-label="Atributos de servicio">
       <div class="container trust-grid">
@@ -325,5 +347,19 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="app.js" defer></script>
+  <script>
+  // Redirige automáticamente a /admin/ tras completar login,
+  // confirmación de invitación o recuperación de contraseña.
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", (user) => {
+      if (!user) {
+        window.netlifyIdentity.on("login", () => {
+          document.location.href = "/admin/";
+        });
+      }
+    });
+  }
+</script>
 </body>
 </html>
