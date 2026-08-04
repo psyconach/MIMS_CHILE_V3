@@ -2,7 +2,7 @@
 # y hacer commits directo al repo conectado en Netlify.
 backend:
   name: git-gateway
-  branch: Microservicio # Cambia a "master" si tu rama principal se llama así
+  branch: main # Cambia a "master" si tu rama principal se llama así
 
 # Carpeta donde Decap sube las imágenes que se suban desde el CMS
 media_folder: "assets/img/noticias"
