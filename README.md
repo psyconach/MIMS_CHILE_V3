@@ -73,7 +73,7 @@ Luego abre http://localhost:8000. Las noticias se cargan desde `datos/noticias.j
 
 ## Autor
 
-Diseñado, desarrollado y mantenido por **Ignacio Jaña**, con Codex como asistente de programación.
+Diseñado y desarrollado por **Ignacio Jaña**.
 
 [GitHub](https://github.com/Immorningstaar) · [LinkedIn](https://www.linkedin.com/in/ignacio-ja%C3%B1a-olivarez/)
 
